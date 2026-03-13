@@ -1,0 +1,152 @@
+
+`timescale 1ns / 1ps
+
+module tb_dds_top;
+
+    // ==========================================
+    // 1. Inputs & Outputs
+    // ==========================================
+    reg clk;
+    reg [1:0] select_line;
+    reg spi_sclk, spi_mosi, spi_ss_n;
+
+    wire clk_en;
+    wire [7:0] dac_data; a
+    wire [7:0] dac_data_en;
+    wire led_en, led;
+
+    // ==========================================
+    // 2. Parameters
+    // ==========================================
+    parameter CLK_PERIOD = 10;      // 100 MHz System Clock
+    parameter SPI_PERIOD = 100;     // 10 MHz SPI Clock
+    
+    // --- Tuning Word Calculation (N=32, F_clk=100MHz) ---
+    // Formula: M = (Freq_Desired * 2^32) / 100,000,000
+    parameter M_1KHZ  = 32'd42950;
+    parameter M_2KHZ  = 32'd85900;
+    parameter M_3KHZ  = 32'd128849;
+    parameter M_5KHZ  = 32'd214748;
+    parameter M_10KHZ = 32'd429497;
+
+    // --- Duration ---
+    // 10 ms = 10,000,000 ns
+    parameter STEP_DURATION = 10000000; 
+
+    // ==========================================
+    // 3. DUT Instantiation
+    // ==========================================
+    dds_top #(.N(32), .D(8), .P(10)) uut (
+        .clk(clk), 
+        .clk_en(clk_en), 
+        .select_line(select_line), 
+        .spi_sclk(spi_sclk), 
+        .spi_mosi(spi_mosi), 
+        .spi_ss_n(spi_ss_n), 
+        .dac_data(dac_data), 
+        .dac_data_en(dac_data_en), 
+        .led_en(led_en), 
+        .led(led)
+    );
+
+    // ==========================================
+    // 4. Clock Generation
+    // ==========================================
+    initial begin
+        clk = 0;
+        forever #(CLK_PERIOD/2) clk = ~clk;
+    end
+
+    // ==========================================
+    // 5. SPI Task
+    // ==========================================
+    task send_spi_packet;
+        input [31:0] freq_val;
+        input [7:0]  duty_val;
+        reg [39:0] shift_reg;
+        integer i;
+        begin
+            shift_reg = {freq_val, duty_val}; 
+            spi_ss_n = 0;   
+            #SPI_PERIOD;    
+            for (i = 39; i >= 0; i = i - 1) begin
+                spi_mosi = shift_reg[i];    
+                #(SPI_PERIOD/2) spi_sclk = 1; 
+                #(SPI_PERIOD/2) spi_sclk = 0; 
+            end
+            #SPI_PERIOD;
+            spi_ss_n = 1;   
+        end
+    endtask
+
+    // ==========================================
+    // 6. Main Test Sequence
+    // ==========================================
+    initial begin
+        $dumpfile("dds_sim.vcd");
+        $dumpvars(0, tb_dds_top);
+        
+        // Initialize
+        select_line = 2'b00;
+        spi_sclk = 0; spi_mosi = 0; spi_ss_n = 1; 
+        #100;
+        
+        $display("-------------------------------------------");
+        $display("      DDS TOP MODULE TESTBENCH START       ");
+        $display("-------------------------------------------");
+
+        // --- 1. SINE @ 1 kHz ---
+        $display("[%0t ns] STEP 1: SINE WAVE @ 1 kHz", $time);
+        select_line = 2'b00;                 // Select Sine
+        send_spi_packet(M_1KHZ, 8'd128);     // Set 1 kHz
+        #(STEP_DURATION);                    // Wait 10ms
+
+        // --- 2. SINE @ 5 kHz ---
+        $display("[%0t ns] STEP 2: SINE WAVE @ 5 kHz", $time);
+        select_line = 2'b00;                 // Keep Sine
+        send_spi_packet(M_5KHZ, 8'd128);     // Set 5 kHz
+        #(STEP_DURATION);                    // Wait 10ms
+
+        // --- 3. TRIANGULAR @ 2 kHz ---
+        $display("[%0t ns] STEP 3: TRIANGLE WAVE @ 2 kHz", $time);
+        select_line = 2'b10;                 // Select Triangle
+        send_spi_packet(M_2KHZ, 8'd128);     // Set 2 kHz
+        #(STEP_DURATION);                    // Wait 10ms
+
+        // --- 4. SQUARE @ 3 kHz ---
+        $display("[%0t ns] STEP 4: SQUARE WAVE @ 3 kHz", $time);
+        select_line = 2'b01;                 // Select Square
+        send_spi_packet(M_3KHZ, 8'd128);     // Set 3 kHz
+        #(STEP_DURATION);                    // Wait 10ms
+
+        // --- 5. TRIANGULAR @ 1 kHz ---
+        $display("[%0t ns] STEP 5: TRIANGLE WAVE @ 1 kHz", $time);
+        select_line = 2'b10;                 // Select Triangle
+        send_spi_packet(M_1KHZ, 8'd128);     // Set 1 kHz
+        #(STEP_DURATION);                    // Wait 10ms
+
+        // --- 6. SQUARE @ 10 kHz ---
+        $display("[%0t ns] STEP 6: SQUARE WAVE @ 10 kHz", $time);
+        select_line = 2'b01;                 // Select Square
+        send_spi_packet(M_10KHZ, 8'd128);    // Set 10 kHz
+        #(STEP_DURATION);                    // Wait 10ms
+
+        $display("-------------------------------------------");
+        $display("      DDS TOP MODULE TESTBENCH DONE        ");
+        $display("-------------------------------------------");
+        $finish;
+    end
+
+    // ==========================================
+    // 7. Output Monitor
+    // ==========================================
+    // Prints status every 1ms so you can track progress
+    initial begin
+        #500;
+        forever begin
+            #1000000; // 1 ms interval
+            $display("Time: %0t ms | Sel: %b | Freq Word Set (Last SPI): Check Waveform", $time/1000000, select_line);
+        end
+    end
+
+endmodule

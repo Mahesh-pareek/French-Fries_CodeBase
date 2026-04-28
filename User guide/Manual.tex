@@ -1,0 +1,827 @@
+\documentclass[9pt]{extarticle}
+
+% Forcing A6 Landscape and tight margins directly in Geometry for Overleaf
+\usepackage[a6paper, landscape, margin=6mm]{geometry}
+\usepackage{graphicx}
+\usepackage{tabularx}
+\usepackage{booktabs}
+\usepackage{enumitem}
+\usepackage{multicol}
+\usepackage{fontspec}
+\usepackage{polyglossia}
+\usepackage{titlesec}
+\usepackage{xcolor}
+\usepackage{fontawesome5}
+\usepackage{fontspec}
+\usepackage{polyglossia}
+\usepackage{siunitx}
+\setmainlanguage{hindi}
+\setotherlanguage{english}
+
+% You must use a font available on Overleaf that supports Devanagari
+% 'Lohit Devanagari' or 'FreeSerif' are usually available
+\newfontfamily\hindifont[Script=Devanagari]{Lohit Devanagari}
+% =======================================================
+% LANGUAGE & FONT SETUP
+% =======================================================
+
+\setmainlanguage{english}
+\setotherlanguages{hindi}
+
+\newfontfamily\hindifont[Script=Devanagari]{Noto Serif Devanagari}
+
+% =======================================================
+% FORMATTING & STYLING
+% =======================================================
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{3pt}
+\setlist{nosep, leftmargin=*}
+
+\titleformat{\section}{\normalsize\bfseries\uppercase}{}{0em}{}[\vspace{-0.5em}\rule{\linewidth}{0.8pt}]
+\titlespacing*{\section}{0pt}{6pt}{4pt}
+
+\newcommand{\imgbox}[3]{%
+    \fbox{\parbox[c][#2][c]{#1}{\centering\linespread{1}\selectfont\scriptsize\textcolor{darkgray}{[#3]}}}%
+}
+
+\begin{document}
+
+% %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%                       ENGLISH SECTION START
+% %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+% --- PAGE 1: COVER ---
+\thispagestyle{empty}
+\begin{minipage}[c]{0.5\linewidth}
+    \vspace{2mm}
+    {\Large \textbf{FUNCTION GENERATOR}}\\[2mm] %
+    {\normalsize \textbf{USER MANUAL}}\\[4mm] %
+
+    \textbf{French Fries Tribe}\\ %
+    ELP1000 Laboratory | IIT Delhi\\[3mm] %
+
+    \scriptsize \textbf{A versatile signal source for lab and educational use.}\\ %
+    % {\hindifont प्रयोगशाला और शैक्षिक उपयोग के लिए बहुउद्देशीय संकेत स्रोत।} %
+
+    \vspace{4mm}
+    \textbf{Version: 3}  \quad \textbf{Date: 24-04-2026} \\ %
+\end{minipage}
+\hfill
+\begin{minipage}[c]{0.45\linewidth}
+    \centering
+    \includegraphics[width=\linewidth]{fgg.jpeg}
+\end{minipage}
+
+\newpage
+
+% --- PAGE 2: CONTENTS, SAFETY & UNBOXING ---
+\begin{minipage}[t]{0.45\linewidth}
+    \section*{Table of Contents}
+    \footnotesize
+    \renewcommand{\arraystretch}{1.2}
+    \begin{tabularx}{\linewidth}{@{}c X@{}}
+        \textbf{1} & Quick Safety Notes \\
+        \textbf{2} & What's in the Box \\
+        \textbf{3} & Specs \& Overview \\
+        \textbf{4} & Quick Start Guide \\
+        \textbf{5} & Front Panel \\
+        \textbf{6} & OLED Display \\
+        \textbf{7} & Steps to operate \\
+        \textbf{8} & Wi-Fi Web Interface \\
+        \textbf{9} & Wi-Fi Interface flow\\
+        \textbf{10} & Maintenance \& Troubleshooting\\
+    \end{tabularx}
+\end{minipage}
+\hfill
+\begin{minipage}[t]{0.51\linewidth}
+   \section*{1. Quick Safety Notes}
+\small
+\begin{itemize}[leftmargin=*, nosep]
+    \item Connect only to a properly grounded DC supply (+15\,V, 0\,V, −15\,V); do not exceed rated input voltage limits.
+    \item Always switch off the device before connecting or disconnecting any cables, especially the BNC output.
+    \item Do not apply external voltage to the BNC output terminal or short-circuit the output.
+    \item Operate only in dry, clean conditions; keep away from moisture, heat, direct sunlight, and strong magnetic fields.
+    \item If the device behaves abnormally (no output, unstable signal, overheating), switch off immediately and verify all connections before troubleshooting.
+\end{itemize}
+
+\vspace{1mm}
+\textbf{WARNING.} If no output is observed, switch off the device and verify all connections before opening the enclosure.
+
+    \vspace{3mm}
+    \section*{2. What's in the Box}
+    \footnotesize
+    \begin{tabularx}{\linewidth}{@{}l c X@{}}
+        \toprule
+        \textbf{Item} & \textbf{Qty} & \textbf{Purpose} \\
+        \midrule
+        Function Generator  & 1      & Main Unit \\
+        User Manual & 1 & Guidance \& Troubleshooting \\
+        \bottomrule
+    \end{tabularx}
+\end{minipage}
+\newpage
+
+% --- PAGE 3: SPECS & OVERVIEW ---
+\noindent
+\begin{minipage}[t]{0.48\linewidth}
+\section*{3. Specs \& Overview}
+
+% \begin{center}
+% \includegraphics[width=\linewidth, height=42mm, keepaspectratio]{fg.jpeg}
+% \end{center}
+
+% \small
+% \textbf{For ELL1000 lab experiments.}
+% 1\,Hz--200\,kHz; five waveform types; 15\,V DC input.
+% \section*{3. Specs \& Overview}
+
+\begin{center}
+\includegraphics[width=\linewidth, height=36mm]{image_.png}
+\end{center}
+
+% \vspace{2mm}
+\vspace{1mm}
+% \renewcommand{\arraystretch}{1.15}
+% \setlength{\tabcolsep}{4pt}
+
+{\small
+\begin{tabularx}{\linewidth}{@{}l X@{}}
+\toprule
+\textbf{Supply / Imp.} & $\pm 15\,\text{V DC}$, Ground / $50\,\Omega$ \\
+\textbf{Amplitude}       & 0.5\,V to 18.3\,V (peak-to-peak) \\
+\textbf{Freq Range}      & 10\,Hz -- 200\,kHz \\
+\textbf{Waveforms}       & Sine, Square, Triangle, Ramp, Impulse \\
+\textbf{Duty Cycle (Sq)} & Variable from (1 to 99\%)\\
+\textbf{Display}         & 1.30'' OLED \\
+\textbf{Dimensions}      & $175 \times 85 \times 230$ mm 
+(W$\times$H$\times$D) \\
+\textbf{Device weight} & $\approx \SI{500}{\gram}$ \\
+\textbf{DC offset} & Manual DC offset control of from -5V to +5V\\
+\bottomrule
+\end{tabularx}
+}
+
+\end{minipage}
+\hspace{0.04\linewidth}
+\begin{minipage}[t]{0.48\linewidth}
+\section*{4. Quick Start Guide}
+
+% \begin{minipage}{\linewidth}
+\small % or \footnotesize if still overflowing
+
+\begin{multicols}{2}
+
+\textbf{1. Power Setup}
+
+Connect the 15\,V DC supply (+15\,V, GND, -15\,V). Ensure proper grounding before switching on.
+
+\vspace{2mm}
+\textbf{2. Connect Output}
+
+Attach BNC cable to output and connect to oscilloscope or load.
+\vspace{2mm}
+\textbf{3. Turn On}
+
+Swtich on the power button. Wait for the OLED display to initialize and show default parameters.
+
+\vspace{2mm}
+
+\textbf{4. Select Parameter}
+
+Use keypad keys (A--D) to choose Frequency, Waveform, Amplitude, or Offset.
+
+\vspace{2mm}
+\columnbreak
+\textbf{5. Set Frequency}
+
+Adjust using keypad for precise input or rotary encoder.
+
+\textbf{6. Choose Waveform}
+
+Cycle through waveform types (Sine, Square, Triangle, Ramp, Impulse).
+
+\vspace{2mm}
+
+\textbf{7. Adjust Output}
+
+Set amplitude (Vpp) and DC offset using encoder.
+
+\vspace{2mm}
+
+
+
+\vspace{2mm}
+
+\textbf{8. Verify Signal}
+
+Check waveform, frequency, and amplitude on display and external device.
+
+\end{multicols}
+
+\vspace{2mm}
+
+\textbf{NOTE:} Ensure stable 15\,V DC supply before powering on.
+
+\textbf{TIP:} If no output appears, verify BNC connection and settings.
+
+\normalsize
+\end{minipage}
+
+\newpage
+
+\noindent
+\begin{minipage}[t]{0.48\linewidth}
+\section*{5. Front Panel \& Back side}
+
+\vspace{2mm}
+
+\begin{center}
+\includegraphics[width=\linewidth,height=40mm,keepaspectratio]{front_side.png}
+\end{center}
+\begin{center}
+\includegraphics[width=\linewidth,height=40mm,keepaspectratio]{backside.png}
+\end{center}
+\end{minipage}
+\hfill
+\begin{minipage}[t]{0.48\linewidth}
+
+\vspace{0pt} % <-- VERY IMPORTANT (forces top alignment)
+
+\small
+\begin{tabularx}{\linewidth}{@{}c p{2cm} X@{}}
+\toprule
+\textbf{Ref} & \textbf{Control} & \textbf{Function} \\
+\midrule
+1 & OLED Display & Shows selected parameters and output frequency. \\
+2 & Power Slider & Turns the device on or off. \\
+3 & Input Keypad & Select Parameters (A: Frequency, B: Waveform, C: Amplitude, D: Offset) and enters values. \\
+4 & Ground Input Terminal & Ground connection for external input. \\
+5 & Positive Input Terminal & Positive terminal for external input. \\
+6 & Negative Input Terminal & Negative terminal for external input. \\
+7 & Output Pin & Outputs the generated signal. \\
+% 8 & WiFi Toggle Switch & Enables or Disables WiFi. \\
+8 & Rotary Encoder & Adjusts values and settings. \\
+% 9 & WiFi Reset Button & Reset the WiFi. \\
+\bottomrule
+\end{tabularx}
+
+\normalsize
+\end{minipage}
+
+\newpage
+% \noindent
+ % <-- pull content UP
+
+\begin{minipage}[t]{0.48\linewidth}
+\vspace*{-25mm}
+\section*{6. OLED DISPLAY}
+
+\vspace{2mm}
+
+\begin{center}
+\includegraphics[width=\linewidth,height=50mm]{oled_ctrl.jpeg}
+\end{center}
+
+% \begin{center}
+% \includegraphics[width=\linewidth,height=27mm,keepaspectratio]{code__.png}
+% \end{center}
+
+\end{minipage}
+\hfill
+\begin{minipage}[t]{0.48\linewidth}
+
+\small
+\begin{tabularx}{\linewidth}{@{}c p{2cm} X@{}}
+\toprule
+\textbf{Ref} & \textbf{Control} & \textbf{Function} \\
+\midrule
+1 & A & Edit frequency \\
+2 & B & Choose waveform (Sine, Square (Duty cycle from 1 to 99\%), Triangle, Ramp) \\
+3 & C & Change amplitude \\
+4 & D & Change offset \\
+5 & Frequency(F) & Frequency value shown \\
+6 & Waveform(W) & Waveform type shown \\
+7 & Amplitude(A) & Amplitude value shown \\
+8 & Offset(O) & Offset value shown \\
+% \midrule
+% \multicolumn{3}{@{}l}{\textbf{WiFi (Optional)}} \\
+% 9 & Mode & Which mode we are working\\
+% 10 & SSID & SSID for WiFi control\\
+% 11 & PIN & PIN to enter in the website to gain control over function generator\\
+\bottomrule
+\end{tabularx}
+
+\vspace{3mm}
+\textbf{NOTE:} Duty cycle adjustable for square waveform.
+
+\normalsize
+\end{minipage}
+\newpage
+% --- PAGE 5: CONNECTION GUIDE & WI-FI INTERFACE ---
+\noindent
+\begin{minipage}[t]{0.48\linewidth}
+\section*{7. Steps to operate}
+\footnotesize
+
+\textbf{Wi-Fi (ESP mode):}
+\begin{enumerate}[leftmargin=*, itemsep=1pt]
+\item Connect to the device Wi-Fi network.
+\item The control dashboard will load automatically.
+\item Enter the 4-digit code displayed on the OLED.
+\item Control and adjust settings via web dashboard.
+\end{enumerate}
+
+\textbf{Physical Connection:}
+\begin{enumerate}[leftmargin=*, itemsep=1pt]
+\item Connect +15\,V, -15\,V and GND to the input terminals.
+\item Press the power button and wait for the OLED display to initialize.
+\item Use the keypad (A, B, C, D) to select parameters.
+\item Adjust values using the rotary encoder or keypad.
+\item Connect a BNC cable from the output to your equipment.
+\item Observe the waveform and verify settings on the display.
+\end{enumerate}
+\end{minipage}
+\hfill
+\begin{minipage}[t]{0.48\linewidth}
+\section*{8. WiFi Web Interface}
+\footnotesize
+
+Creates an open WiFi AP (\texttt{"IOT\_frfr\_controls"}) with a built-in control webpage.
+
+\textbf{Steps:}
+\begin{enumerate}[leftmargin=*, itemsep=1pt]
+\item Connect to the network.
+\item Webpage opens automatically (or via ``Sign in'').
+\item Enter 4-digit PIN shown on OLED.
+\end{enumerate}
+
+\textbf{Features:}
+\begin{itemize}[leftmargin=*, itemsep=1pt]
+\item Control: waveform, frequency, amplitude, offset.
+\item Duty cycle slider (square wave).
+\item Changes reflect instantly on OLED.
+\end{itemize}
+
+\textbf{Session:}
+\begin{itemize}[leftmargin=*, itemsep=1pt]
+\item Unique PIN per device.
+\item Only one active user.
+\item New login logs out previous user.
+\end{itemize}
+
+\renewcommand{\arraystretch}{1.0}
+\begin{tabularx}{\linewidth}{@{}l X@{}}
+\toprule
+Web & HTML/CSS/JS, MicroPython \\
+Network & ESP32 AP (PIN auth) \\
+Control & All params + duty cycle \\
+\bottomrule
+\end{tabularx}
+\end{minipage}
+
+\newpage
+\noindent
+\begin{minipage}[t]{0.48\linewidth}
+\section*{9. WiFi Interface Flow}
+\centering
+\footnotesize
+
+\setlength{\tabcolsep}{4pt}
+
+\begin{tabular}{c c}
+
+% Top row
+\begin{minipage}{0.48\linewidth}\centering
+\includegraphics[width=\linewidth,height=27mm]{code_.jpeg}\\[2pt]
+{\scriptsize Step 1: PIN on OLED}
+\end{minipage}
+&
+\begin{minipage}{0.48\linewidth}\centering
+\includegraphics[width=\linewidth,height=27mm]{login.jpeg}\\[2pt]
+{\scriptsize Step 2: Enter PIN}
+\end{minipage}
+
+\\[18mm]
+
+% Bottom row
+\begin{minipage}{0.48\linewidth}\centering
+\includegraphics[width=\linewidth,height=27mm]{session.jpeg}\\[2pt]
+{\scriptsize Step 3: Control Panel}
+\end{minipage}
+&
+\begin{minipage}{0.48\linewidth}\centering
+\includegraphics[width=\linewidth,height=27mm]{another_device.jpeg}\\[2pt]
+{\scriptsize Step 4: Session Terminated}
+\end{minipage}
+
+\end{tabular}
+
+\end{minipage}
+\hfill
+\begin{minipage}[t]{0.48\linewidth}
+\section*{ 10. Maintenance \& Troubleshooting}
+\footnotesize
+
+\textbf{Care:} Keep the device in a dry, dust-free environment. Clean only with a soft cloth.
+
+\vspace{1mm}
+\renewcommand{\arraystretch}{1.1}
+
+\begin{tabularx}{\linewidth}{@{}p{0.38\linewidth} X@{}}
+\toprule
+\textbf{Symptom} & \textbf{Solution} \\
+\midrule
+No power & Check 15\,V supply. Reset fuse by unplugging for 1 minute. \\
+No output & Check BNC connection and waveform selection. \\
+Distorted waveform & Use 50\,$\Omega$ cable and proper load matching. \\
+Frequency issue & Use keypad for precise entry. \\
+OLED not working & Restart device after 5 seconds. \\
+\bottomrule
+\end{tabularx}
+
+\end{minipage}
+
+% \newpage
+
+\newpage
+
+% %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%                       HINDI SECTION START
+% %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+\begin{hindi}
+\thispagestyle{empty}
+\begin{minipage}[c]{0.5\linewidth}
+    \vspace{2mm}
+    {\Large \textbf{फलन जनित्र}}\\[2mm]
+    {\normalsize \textbf{उपयोगकर्ता मार्गदर्शिका}}\\[4mm]
+
+    \textbf{फ्रांसीसी आलू भुजिया जनजाति}\\
+    ELP1000 प्रयोगशाला | भारतीय प्रौद्योगिकी संस्थान दिल्ली\\[3mm]
+
+    \scriptsize \textbf{प्रयोगशाला एवं शैक्षिक उपयोग हेतु एक बहुउद्देशीय संकेत स्रोत।}\\
+
+    \vspace{4mm}
+    \textbf{संस्करण: 3}  \quad \textbf{तिथि: 14-04-2026} \\
+\end{minipage}
+\hfill
+\begin{minipage}[c]{0.45\linewidth}
+    \centering
+    \includegraphics[width=\linewidth]{fgg.jpeg}
+\end{minipage}
+
+\newpage
+% --- PAGE 2: CONTENTS, SAFETY & UNBOXING ---
+\begin{minipage}[t]{0.45\linewidth}
+    \section*{विषय सूची}
+    \footnotesize
+    \renewcommand{\arraystretch}{1.2}
+    \begin{tabularx}{\linewidth}{@{}c X@{}}
+        \textbf{1} & त्वरित सुरक्षा निर्देश \\
+        \textbf{2} & पात्र में क्या है \\
+        \textbf{3} & विनिर्देश और अवलोकन \\
+        \textbf{4} & त्वरित प्रारंभ मार्गदर्शिका \\
+        \textbf{5} & अग्र पटल एवं पश्च पटल \\
+        \textbf{6} & OLED प्रदर्शक \\
+        \textbf{7} & संचालन के चरण \\
+        \textbf{8} & Wi-Fi वेब अंतरापृष्ठ \\
+        \textbf{9} & Wi-Fi अंतरापृष्ठ प्रवाह \\
+        \textbf{10} & रखरखाव और समस्या निवारण \\
+    \end{tabularx}
+\end{minipage}
+\hfill
+\begin{minipage}[t]{0.51\linewidth}
+   \section*{\texthindi{1. त्वरित सुरक्षा निर्देश}}
+   \small
+\begin{itemize}[leftmargin=*, nosep]
+    \item \texthindi{केवल उचित रूप से भूसंयोजित DC आपूर्ति (+15\,V, 0\,V, −15\,V) से कनेक्ट करें; निर्दिष्ट विभवांतर सीमा से अधिक न करें।}
+    \item \texthindi{किसी भी केबल को जोड़ने या हटाने से पहले हमेशा उपकरण बंद करें, विशेष रूप से BNC निर्गत।}
+    \item \texthindi{BNC निर्गत सिरा पर बाहरी विभवांतर लागू न करें और निर्गत को शॉर्ट-सर्किट न करें।}
+    \item \texthindi{केवल साफ और सूखी परिस्थितियों में उपयोग करें; नमी, गर्मी, सीधे सूर्यप्रकाश और मजबूत चुंबकीय क्षेत्रों से दूर रखें।}
+    \item \texthindi{यदि उपकरण असामान्य व्यवहार करे (कोई निर्गत नहीं, अस्थिर संकेत, अधिक गर्म होना), तो तुरंत बंद करें और समस्या निवारण से पहले सभी संपर्कों की जाँच करें।}
+\end{itemize}
+
+\vspace{1mm}
+\textbf{\texthindi{चेतावनी.}} \texthindi{यदि कोई निर्गत दिखाई न दे, तो उपकरण को बंद करें और आवरण खोलने से पहले सभी संपर्कों की जाँच करें।}
+
+\vspace{3mm}
+\section*{\texthindi{2. पात्र में क्या है}}
+\footnotesize
+\begin{tabularx}{\linewidth}{@{}l c X@{}}
+    \toprule
+    \textbf{\texthindi{वस्तु}} & \textbf{\texthindi{मात्रा}} & \textbf{\texthindi{उद्देश्य}} \\
+    \midrule
+    \texthindi{फलन जनित्र} & 1 & \texthindi{मुख्य इकाई} \\
+    \texthindi{उपयोगकर्ता पुस्तिका} & 1 & \texthindi{मार्गदर्शन व समस्या निवारण} \\
+    \bottomrule
+\end{tabularx}
+\end{minipage}
+\newpage
+
+% --- PAGE 8 (HINDI): SPECS & QUICK START ---
+\begin{minipage}[t]{0.48\linewidth}
+\section*{\texthindi{3. विनिर्देश व अवलोकन}}
+\begin{center}
+\includegraphics[width=\linewidth, height=36mm]{image_.png}
+\end{center}
+\vspace{1mm}
+
+{\small
+\setlength{\tabcolsep}{4pt}
+\renewcommand{\arraystretch}{0.95}
+
+\begin{tabularx}{\linewidth}{@{}l X@{}}
+\toprule
+\textbf{\texthindi{आपूर्ति / प्रतिबाधा}} & $\pm 15\,\text{V DC}$, \texthindi{भूसंयोजन} / $50\,\Omega$ \\
+\textbf{\texthindi{आयाम}}       & \texthindi{0.5\,V से 18.3\,V (शिखर-से-शिखर)} \\
+\textbf{\texthindi{आवृत्ति सीमा}}      & \texthindi{10\,Hz - 200\,kHz} \\
+\textbf{\texthindi{तरंगरूप}}       & \texthindi{ज्या तरंग, वर्ग तरंग, त्रिभुज तरंग, आरोही तरंग, आवेग तरंग} \\
+\textbf{\texthindi{ड्यूटी साइकिल (वर्ग तरंग)}} & \texthindi{1 से 99\% तक परिवर्तनीय} \\
+\textbf{\texthindi{प्रदर्शक}}         & \texthindi{1.30'' OLED} \\
+\textbf{\texthindi{आयाम (डाइमेंशन)}}      & \texthindi{$175 \times 85 \times 230$ मिलीमीटर (\texthindi{चौड़ाई}$\times$\texthindi{ऊँचाई}$\times$\texthindi{गहराई})} \\
+\textbf{\texthindi{उपकरण का वजन}} & \texthindi{$\approx \SI{500}{\gram}$} \\
+\textbf{\texthindi{डीसी विस्थापन}} & \texthindi{हस्तचालित डीसी विस्थापन नियंत्रण ($\pm 5\,\text{V}$ तक)} \\
+\bottomrule
+\end{tabularx}
+}
+
+\end{minipage}
+\begin{minipage}[t]{0.48\linewidth}
+\section*{\texthindi{4. त्वरित प्रारंभ मार्गदर्शिका}}
+\footnotesize
+
+\begin{multicols}{2}
+
+\textbf{\texthindi{1. पावर सेटअप}}
+
+\texthindi{15\,V DC आपूर्ति (+15\,V, GND, -15\,V) से कनेक्ट करें। चालू करने से पहले उचित भूसंयोजन सुनिश्चित करें।}
+
+\vspace{2mm}
+\textbf{\texthindi{2. निर्गत कनेक्ट करें}}
+
+\texthindi{BNC केबल को निर्गत से जोड़ें और उसे दोलनदर्शी या भार से कनेक्ट करें।}
+
+\vspace{2mm}
+\textbf{\texthindi{3. चालू करें}}
+
+\texthindi{पावर बटन दबाएँ और OLED प्रदर्शक के प्रारंभ होने तक प्रतीक्षा करें।}
+
+\vspace{2mm}
+\textbf{\texthindi{4. प्राचल चुनें}}
+
+\texthindi{कीपैड (A-D) का उपयोग करके आवृत्ति, तरंगरूप, आयाम या ऑफ़सेट चुनें।}
+
+\columnbreak
+
+\textbf{\texthindi{5. आवृत्ति सेट करें}}
+
+\texthindi{सटीक इनपुट के लिए कीपैड या रोटरी एन्कोडर का उपयोग करें।}
+
+\vspace{2mm}
+\textbf{\texthindi{6. तरंगरूप चुनें}}
+
+\texthindi{तरंगरूप प्रकार (ज्या, वर्ग, त्रिभुज, रैम्प, आवेग) में से चयन करें।}
+
+\vspace{2mm}
+\textbf{\texthindi{7. निर्गत समायोजित करें}}
+
+\texthindi{रोटरी एन्कोडर या कीपैड से आयाम (Vpp) और DC ऑफ़सेट सेट करें।}
+
+\vspace{2mm}
+\textbf{\texthindi{8. संकेत सत्यापित करें}}
+
+\texthindi{प्रदर्शक और बाहरी उपकरण पर तरंगरूप, आवृत्ति और आयाम की जाँच करें।}
+
+\end{multicols}
+
+\vspace{2mm}
+
+\textbf{\texthindi{नोट:}} \texthindi{चालू करने से पहले स्थिर 15\,V DC आपूर्ति सुनिश्चित करें।}
+
+\textbf{\texthindi{सुझाव:}} \texthindi{यदि कोई निर्गत न दिखे, तो BNC कनेक्शन और सेटिंग्स की जाँच करें।}
+
+\end{minipage}
+
+\newpage
+
+% --- PAGE 9 (HINDI): FRONT PANEL & BASIC OPERATION ---
+\noindent
+\begin{minipage}[t]{0.48\linewidth}
+\section*{\texthindi{5. अग्र पटल एवं पश्च पटल}}
+
+\vspace{2mm}
+
+\begin{center}
+\includegraphics[width=\linewidth,height=40mm,keepaspectratio]{front_side.png}
+\end{center}
+\begin{center}
+\includegraphics[width=\linewidth,height=40mm,keepaspectratio]{backside.png}
+\end{center}
+\end{minipage}
+\hfill
+\begin{minipage}[t]{0.48\linewidth}
+
+\vspace{0pt}
+
+\small
+\begin{tabularx}{\linewidth}{@{}c p{2cm} X@{}}
+\toprule
+\textbf{\texthindi{क्रम}} & \textbf{\texthindi{नियंत्रण}} & \textbf{\texthindi{कार्य}} \\
+\midrule
+1 & \texthindi{OLED प्रदर्शक} & \texthindi{चयनित प्राचल और निर्गत आवृत्ति प्रदर्शित करता है।} \\
+2 & \texthindi{पावर सरकपट्टी} & \texthindi{उपकरण को चालू या बंद करता है।} \\
+3 & \texthindi{आगत कीपैड} & \texthindi{प्राचल चुनता है (A: आवृत्ति, B: तरंगरूप, C: आयाम, D: ऑफ़सेट) और मान दर्ज करता है।} \\
+4 & \texthindi{भूसंयोजित आगत सिरा} & \texthindi{बाहरी आगत के लिए भूसंयोजित संपर्क।} \\
+5 & \texthindi{पॉजिटिव आगत सिरा} & \texthindi{बाहरी आगत के लिए पॉजिटिव सिरा।} \\
+6 & \texthindi{नेगेटिव आगत सिरा} & \texthindi{बाहरी आगत के लिए नेगेटिव सिरा।} \\
+
+7 & \texthindi{निर्गत पिन} & \texthindi{उत्पन्न संकेत को निर्गत करता है।} \\
+8 & \texthindi{रोटरी सांकेतिक परिवर्तक} & \texthindi{मानों और विन्यास को समायोजित करता है।} \\
+% 9 & \texthindi{वाई-फाई पुनः प्रारंभ दबाव कुंजी} & \texthindi{वाई-फाई को पुनः प्रारंभ करता है।} \\
+\bottomrule
+\end{tabularx}
+
+\normalsize
+\end{minipage}
+
+% --- इसे अपने Preamble (शुरुआत) में डालें ---
+\newpage
+
+\begin{minipage}[t]{0.48\linewidth}
+\vspace*{-25mm}
+\section*{\texthindi{6. OLED प्रदर्शक}}
+
+\vspace{2mm}
+
+\begin{center}
+\includegraphics[width=\linewidth,height=50mm]{oled_ctrl.jpeg}
+\end{center}
+
+% \begin{center}
+% \includegraphics[width=\linewidth,height=27mm,keepaspectratio]{code__.png}
+% \end{center}
+
+\end{minipage}
+\hfill
+\begin{minipage}[t]{0.48\linewidth}
+
+\small
+\begin{tabularx}{\linewidth}{@{}c p{2cm} X@{}}
+\toprule
+\textbf{\texthindi{क्रम}} & \textbf{\texthindi{नियंत्रण}} & \textbf{\texthindi{कार्य}} \\
+\midrule
+1 & A & \texthindi{आवृत्ति संपादित करें} \\
+2 & B & \texthindi{तरंगरूप चुनें (ज्या, वर्गाकार (ड्यूटी साइकिल 1 से 99\%), त्रिभुज, आरोही तरंग)} \\
+3 & C & \texthindi{आयाम बदलें} \\
+4 & D & \texthindi{ऑफ़सेट बदलें} \\
+5 & \texthindi{आवृत्ति (F)} & \texthindi{आवृत्ति मान प्रदर्शित होता है} \\
+6 & \texthindi{तरंगरूप (W)} & \texthindi{तरंगरूप प्रकार प्रदर्शित होता है} \\
+7 & \texthindi{आयाम (A)} & \texthindi{आयाम मान प्रदर्शित होता है} \\
+8 & \texthindi{ऑफ़सेट (O)} & \texthindi{ऑफ़सेट मान प्रदर्शित होता है} \\
+
+% \midrule
+% \multicolumn{3}{@{}l}{\textbf{\texthindi{वाई-फाई (वैकल्पिक)}}} \\
+
+% 9 & \texthindi{मोड} & \texthindi{वर्तमान कार्य मोड दिखाता है} \\
+% 10 & SSID & \texthindi{वाई-फाई नियंत्रण के लिए SSID} \\
+% 11 & PIN & \texthindi{वेबसाइट पर नियंत्रण प्राप्त करने हेतु दर्ज किया जाने वाला पिन} \\
+\bottomrule
+\end{tabularx}
+
+\vspace{3mm}
+\textbf{\texthindi{नोट:}} \texthindi{वर्ग तरंगरूप के लिए ड्यूटी साइकिल समायोज्य है।}
+
+\normalsize
+\end{minipage}
+\newpage
+
+
+% 'Noto Sans Devanagari' बोल्ड को बहुत अच्छे से सपोर्ट करता है
+\newfontfamily\hindifont[Script=Devanagari,AutoFakeBold=2]{Noto Sans Devanagari} 
+% ------------------------------------------
+
+\noindent % पैराग्राफ इंडेंट हटाने के लिए
+\hspace{0.04\linewidth}
+\noindent
+\begin{minipage}[t]{0.48\linewidth}
+\section*{\texthindi{7. संचालन के चरण}}
+\footnotesize
+
+\textbf{\texthindi{Wi-Fi (ESP मोड):}}
+\begin{enumerate}[leftmargin=*, itemsep=1pt]
+\item \texthindi{उपकरण के Wi-Fi संजाल से कनेक्ट करें।}
+\item \texthindi{अन्वेषक खोलें; नियंत्रण पटल स्वतः लोड हो जाएगा।}
+\item \texthindi{OLED पर प्रदर्शित 4-अंकीय कोड दर्ज करें।}
+\item \texthindi{वेब पटल के माध्यम से नियंत्रण एवं समायोजन करें।}
+\end{enumerate}
+
+\textbf{\texthindi{भौतिक संपर्क:}}
+\begin{enumerate}[leftmargin=*, itemsep=1pt]
+\item \texthindi{+15\,V, -15\,V और GND को प्रविष्टि टर्मिनलों से जोड़ें।}
+\item \texthindi{पावर बटन दबाएँ और OLED प्रदर्शक के प्रारंभ होने की प्रतीक्षा करें।}
+\item \texthindi{कीपैड (A, B, C, D) से प्राचल चुनें।}
+\item \texthindi{रोटरी एन्कोडर या कीपैड से मान समायोजित करें।}
+\item \texthindi{निर्गत से BNC केबल को उपकरण (दोलनदर्शी या भार) से जोड़ें।}
+\item \texthindi{तरंगरूप देखें और प्रदर्शक पर सेटिंग की पुष्टि करें।}
+\end{enumerate}
+\end{minipage}
+\hfill
+\begin{minipage}[t]{0.48\linewidth}
+\section*{\texthindi{8. WiFi वेब अंतरापृष्ठ}}
+\footnotesize
+
+\texthindi{एक खुला WiFi AP (\texttt{"IOT\_frfr\_controls"}) बनाता है जिसमें अंतर्निर्मित नियंत्रण वेबपेज होता है।}
+
+\textbf{\texthindi{चरण:}}
+\begin{enumerate}[leftmargin=*, itemsep=1pt]
+\item \texthindi{संजाल से कनेक्ट करें।}
+\item \texthindi{वेबपेज स्वतः खुलेगा (या ``Sign in'' के माध्यम से)।}
+\item \texthindi{OLED पर दिखाया गया 4-अंकीय PIN दर्ज करें।}
+\end{enumerate}
+
+\textbf{\texthindi{विशेषताएँ:}}
+\begin{itemize}[leftmargin=*, itemsep=1pt]
+\item \texthindi{नियंत्रण: तरंगरूप, आवृत्ति, आयाम, ऑफ़सेट।}
+\item \texthindi{ड्यूटी साइकिल सरकपट्टी (वर्ग तरंग के लिए)।}
+\item \texthindi{परिवर्तन तुरंत OLED पर दिखाई देते हैं।}
+\end{itemize}
+
+\textbf{\texthindi{सत्र:}}
+\begin{itemize}[leftmargin=*, itemsep=1pt]
+\item \texthindi{प्रत्येक उपकरण के लिए विशिष्ट PIN।}
+\item \texthindi{एक समय में केवल एक सक्रिय उपयोगकर्ता।}
+\item \texthindi{नया लॉगिन पिछले उपयोगकर्ता को लॉगआउट कर देता है।}
+\end{itemize}
+
+\renewcommand{\arraystretch}{1.1}
+\begin{tabularx}{\linewidth}{@{}l X@{}}
+\toprule
+\texthindi{वेब} & HTML/CSS/JS, MicroPython \\
+\texthindi{संजाल} & ESP32 AP (PIN प्रमाणीकरण) \\
+\texthindi{नियंत्रण} & सभी प्राचल + ड्यूटी साइकिल \\
+\bottomrule
+\end{tabularx}
+\end{minipage}
+\newpage
+\noindent
+\begin{minipage}[t]{0.48\linewidth}
+\section*{9. WiFi अंतरापृष्ठ प्रवाह}
+\centering
+\footnotesize
+
+\setlength{\tabcolsep}{4pt}
+
+\begin{tabular}{c c}
+
+% Top row
+\begin{minipage}{0.48\linewidth}\centering
+\includegraphics[width=\linewidth,height=26mm]{code_.jpeg}\\[2pt]
+{\scriptsize चरण 1: OLED पर PIN}
+\end{minipage}
+&
+\begin{minipage}{0.48\linewidth}\centering
+\includegraphics[width=\linewidth,height=26mm]{login.jpeg}\\[2pt]
+{\scriptsize चरण 2: PIN दर्ज करें}
+\end{minipage}
+
+\\[18mm]   % clean spacing between rows
+
+% Bottom row
+\begin{minipage}{0.48\linewidth}\centering
+\includegraphics[width=\linewidth,height=26mm]{session.jpeg}\\[2pt]
+{\scriptsize चरण 3: नियंत्रण पैनल}
+\end{minipage}
+&
+\begin{minipage}{0.48\linewidth}\centering
+\includegraphics[width=\linewidth,height=26mm]{another_device.jpeg}\\[2pt]
+{\scriptsize चरण 4: नए प्रवेश पर सत्र समाप्त}
+\end{minipage}
+
+\end{tabular}
+\end{minipage}
+\hfill
+\begin{minipage}[t]{0.48\linewidth}
+\section*{10. रखरखाव \& समस्या निवारण}
+\footnotesize
+
+\textbf{देखभाल:} उपकरण को सूखी और धूल-रहित जगह पर रखें। केवल मुलायम कपड़े से साफ करें।
+
+\vspace{1mm}
+\renewcommand{\arraystretch}{1.1}
+
+\begin{tabularx}{\linewidth}{@{}p{0.38\linewidth} X@{}}
+\toprule
+\textbf{समस्या} & \textbf{समाधान} \\
+\midrule
+कोई विद्युत शक्ति नहीं & 15\,V आपूर्ति जांचें। 1 मिनट के लिए वियोजित करके फ्यूज पुनःस्थापन करें। \\
+कोई निर्गम नहीं & BNC संयोजन एवं तरंगरूप चयन जांचें। \\
+विकृत तरंगरूप & 50\,$\Omega$ केबल और उचित भार मैचिंग का उपयोग करें। \\
+आवृत्ति समस्या & सटीक आगत के लिए कीपैड का उपयोग करें। \\
+OLED काम नहीं कर रहा & 5 सेकंड बाद उपकरण पुनरारंभ करें। \\
+\bottomrule
+\end{tabularx}
+\end{minipage}
+\hspace{0.04\linewidth}
+
+\end{hindi}
+\end{document}

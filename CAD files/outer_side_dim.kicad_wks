@@ -1,0 +1,558 @@
+(kicad_wks
+	(version 20231118)
+	(generator "pl_editor")
+	(generator_version "10.0")
+	(setup
+		(textsize 1.5 1.5)
+		(linewidth 0.15)
+		(textlinewidth 0.15)
+		(left_margin 10)
+		(right_margin 10)
+		(top_margin 10)
+		(bottom_margin 10)
+	)
+	(line
+		(name "")
+		(start 0 50 ltcorner)
+		(end 2 50 ltcorner)
+		(repeat 30)
+		(incry 50)
+	)
+	(tbtext "A"
+		(name "")
+		(pos 1 25 ltcorner)
+		(font
+			(size 1.3 1.3)
+		)
+		(justify center)
+		(repeat 100)
+		(incry 50)
+	)
+	(rect
+		(name "")
+		(start 158 25.65)
+		(end 258 155.65)
+	)
+	(rect
+		(name "")
+		(start 158 25.65)
+		(end 258 55.65)
+	)
+	(tbtext "FRENCH\n FRIES"
+		(name "")
+		(pos 205.5 111.102)
+		(font
+			(face "Tahoma")
+			(size 12.5 12.5)
+		)
+		(justify center)
+	)
+	(tbtext "◯◯◯◯◯◯◯◯◯◯◯◯◯\n"
+		(name "")
+		(pos 310.489 224.702)
+		(font
+			(size 5 5)
+		)
+	)
+	(tbtext "◯◯◯◯◯◯◯◯◯◯◯◯◯\n"
+		(name "")
+		(pos 310.489 217.302)
+		(font
+			(size 5 5)
+		)
+	)
+	(tbtext "◯◯◯◯◯◯◯◯◯◯◯◯◯\n"
+		(name "")
+		(pos 310.489 231.902)
+		(font
+			(size 5 5)
+		)
+	)
+	(tbtext "◯◯◯◯◯◯◯◯◯◯◯◯◯\n"
+		(name "")
+		(pos 310.289 246.902)
+		(font
+			(size 5 5)
+		)
+	)
+	(tbtext "◯◯◯◯◯◯◯◯◯◯◯◯◯\n"
+		(name "")
+		(pos 310.089 239.502)
+		(font
+			(size 5 5)
+		)
+	)
+	(line
+		(name "")
+		(start 213.1 203.1)
+		(end 213.1 192.1)
+	)
+	(rect
+		(name "")
+		(start 213.1 203.1)
+		(end 313.1 253.1)
+	)
+	(line
+		(name "")
+		(start 313.1 203.1)
+		(end 343.1 203.1)
+	)
+	(line
+		(name "")
+		(start 343.1 177.1004)
+		(end 343.1 203.1004)
+	)
+	(line
+		(name "")
+		(start 343.1 202.1)
+		(end 213.1 202.1)
+	)
+	(line
+		(name "")
+		(start 342.1 177.1004)
+		(end 342.1 202.1004)
+	)
+	(line
+		(name "")
+		(start 214.1 202.1)
+		(end 214.1 192.1)
+	)
+	(tbtext "Text"
+		(name "")
+		(pos 0 0)
+	)
+	(rect
+		(name "")
+		(start 286.289 105.852)
+		(end 386.289 155.852)
+	)
+	(rect
+		(name "")
+		(start 287.289 107.052)
+		(end 385.289 155.052)
+	)
+	(rect
+		(name "")
+		(start 286.289 80.852)
+		(end 386.289 105.852)
+	)
+	(line
+		(name "")
+		(start 351.089 160.652)
+		(end 351.089 160.652)
+	)
+	(line
+		(name "")
+		(start 351.089 160.652)
+		(end 351.089 160.652)
+	)
+	(line
+		(name "")
+		(start 36.589 186.8022)
+		(end 36.589 186.8022)
+	)
+	(tbtext "Side View "
+		(name "")
+		(pos 294.289 187.902)
+		(font
+			(size 8 8)
+		)
+	)
+	(tbtext "Front View"
+		(name "")
+		(pos 369.089 64.252)
+		(font
+			(size 8 8)
+		)
+	)
+	(tbtext "Top View "
+		(name "")
+		(pos 232.589 12.552)
+		(font
+			(size 8 8)
+		)
+	)
+	(line
+		(name "")
+		(start 258.05 163.4)
+		(end 157.8 163.4)
+	)
+	(line
+		(name "")
+		(start 155.3 155.15)
+		(end 155.3 25.9)
+	)
+	(line
+		(name "")
+		(start 161.6 54.2004)
+		(end 161.6 26.9504)
+	)
+	(line
+		(name "")
+		(start 386.05 160.65)
+		(end 285.8 160.65)
+	)
+	(line
+		(name "")
+		(start 391.8 155.9)
+		(end 391.8 80.9)
+	)
+	(line
+		(name "")
+		(start 312.8 256.15)
+		(end 213.05 256.15)
+	)
+	(line
+		(name "")
+		(start 210.05 253.15)
+		(end 210.05 203.65)
+	)
+	(line
+		(name "")
+		(start 208.4 201.1504)
+		(end 208.4 193.1504)
+	)
+	(line
+		(name "")
+		(start 343.05 205.65)
+		(end 314.05 205.65)
+	)
+	(line
+		(name "")
+		(start 346.8 203.15)
+		(end 346.8 176.65)
+	)
+	(tbtext "173mm"
+		(name "")
+		(pos 268.55 261.65)
+		(font
+			(size 5 5)
+		)
+	)
+	(tbtext "85mm"
+		(name "")
+		(pos 205.3 234.9)
+		(font
+			(size 5 5)
+		)
+	)
+	(tbtext "20mm"
+		(name "")
+		(pos 198.55 197.15)
+		(font
+			(size 5 5)
+		)
+	)
+	(tbtext "57mm"
+		(name "")
+		(pos 336.8 210.15)
+		(font
+			(size 5 5)
+		)
+	)
+	(tbtext "50mm"
+		(name "")
+		(pos 370.05 191.4)
+		(font
+			(size 5 5)
+		)
+	)
+	(tbtext "135mm\n\n\n\n"
+		(name "")
+		(pos 420.15 109.9)
+		(font
+			(size 5 5)
+		)
+	)
+	(tbtext "175mm\n\n\n"
+		(name "")
+		(pos 348.25 157.7504)
+		(font
+			(size 5 5)
+		)
+	)
+	(tbtext "50mm"
+		(name "")
+		(pos 380.85 94.6004)
+		(font
+			(size 5 5)
+		)
+	)
+	(tbtext "175mm"
+		(name "")
+		(pos 219.05 168.9)
+		(font
+			(size 5 5)
+		)
+	)
+	(tbtext ""
+		(name "")
+		(pos 145.8 129.65)
+	)
+	(tbtext "57mm\n"
+		(name "")
+		(pos 185.3 39.9)
+		(font
+			(size 5 5)
+		)
+	)
+	(tbtext "230mm\n"
+		(name "")
+		(pos 152.55 102.9)
+		(font
+			(size 5 5)
+		)
+	)
+	(tbtext "Φ5mm"
+		(name "")
+		(pos 229.8 211.15)
+		(font
+			(size 3 3)
+		)
+	)
+	(line
+		(name "")
+		(start 155.194 155.4044)
+		(end 158.594 151.8044)
+	)
+	(line
+		(name "")
+		(start 155.194 155.5044)
+		(end 151.394 151.9044)
+	)
+	(line
+		(name "")
+		(start 391.794 156.0044)
+		(end 395.194 152.4044)
+	)
+	(line
+		(name "")
+		(start 391.794 156.1044)
+		(end 387.994 152.5044)
+	)
+	(line
+		(name "")
+		(start 161.794 54.2044)
+		(end 165.194 50.6044)
+	)
+	(line
+		(name "")
+		(start 161.794 54.3044)
+		(end 157.994 50.7044)
+	)
+	(line
+		(name "")
+		(start 346.794 203.4044)
+		(end 350.194 199.8044)
+	)
+	(line
+		(name "")
+		(start 346.794 203.5044)
+		(end 342.994 199.9044)
+	)
+	(line
+		(name "")
+		(start 627.489 264.7024)
+		(end 630.889 261.1024)
+	)
+	(line
+		(name "")
+		(start 627.489 264.8024)
+		(end 623.689 261.2024)
+	)
+	(line
+		(name "")
+		(start 210.194 253.4044)
+		(end 213.594 249.8044)
+	)
+	(line
+		(name "")
+		(start 210.194 253.5044)
+		(end 206.394 249.9044)
+	)
+	(line
+		(name "")
+		(start 208.394 201.0044)
+		(end 211.794 197.4044)
+	)
+	(line
+		(name "")
+		(start 208.394 201.1044)
+		(end 204.594 197.5044)
+	)
+	(line
+		(name "")
+		(start 208.194 192.6044)
+		(end 212.094 196.3044)
+	)
+	(line
+		(name "")
+		(start 208.094 192.7044)
+		(end 204.694 196.3044)
+	)
+	(line
+		(name "")
+		(start 161.594 27.0044)
+		(end 165.494 30.7044)
+	)
+	(line
+		(name "")
+		(start 161.494 27.1044)
+		(end 158.094 30.7044)
+	)
+	(line
+		(name "")
+		(start 391.794 79.8044)
+		(end 395.694 83.5044)
+	)
+	(line
+		(name "")
+		(start 391.694 79.9044)
+		(end 388.294 83.5044)
+	)
+	(line
+		(name "")
+		(start 346.994 176.2044)
+		(end 350.894 179.9044)
+	)
+	(line
+		(name "")
+		(start 346.894 176.3044)
+		(end 343.494 179.9044)
+	)
+	(line
+		(name "")
+		(start 209.994 203.8044)
+		(end 213.894 207.5044)
+	)
+	(line
+		(name "")
+		(start 209.894 203.9044)
+		(end 206.494 207.5044)
+	)
+	(line
+		(name "")
+		(start 259.194 163.8044)
+		(end 256.494 166.0044)
+	)
+	(line
+		(name "")
+		(start 259.094 163.8044)
+		(end 256.394 161.4044)
+	)
+	(line
+		(name "")
+		(start 386.394 161.0044)
+		(end 383.694 163.2044)
+	)
+	(line
+		(name "")
+		(start 386.294 161.0044)
+		(end 383.594 158.6044)
+	)
+	(line
+		(name "")
+		(start 312.994 256.4044)
+		(end 310.294 258.6044)
+	)
+	(line
+		(name "")
+		(start 312.894 256.4044)
+		(end 310.194 254.0044)
+	)
+	(line
+		(name "")
+		(start 343.194 205.8044)
+		(end 340.494 208.0044)
+	)
+	(line
+		(name "")
+		(start 343.094 205.8044)
+		(end 340.394 203.4044)
+	)
+	(line
+		(name "")
+		(start 212.994 256.2044)
+		(end 215.694 258.6044)
+	)
+	(line
+		(name "")
+		(start 212.894 256.1044)
+		(end 215.394 253.5044)
+	)
+	(line
+		(name "")
+		(start 313.994 205.6044)
+		(end 316.694 208.0044)
+	)
+	(line
+		(name "")
+		(start 313.894 205.5044)
+		(end 316.394 202.9044)
+	)
+	(line
+		(name "")
+		(start 285.394 160.6044)
+		(end 288.094 163.0044)
+	)
+	(line
+		(name "")
+		(start 285.294 160.5044)
+		(end 287.794 157.9044)
+	)
+	(line
+		(name "")
+		(start 157.994 163.0044)
+		(end 160.694 165.4044)
+	)
+	(line
+		(name "")
+		(start 157.894 162.9044)
+		(end 160.394 160.3044)
+	)
+	(line
+		(name "")
+		(start 155.294 25.5044)
+		(end 151.894 29.1044)
+	)
+	(line
+		(name "")
+		(start 155.394 25.4044)
+		(end 159.294 29.1044)
+	)
+	(line
+		(name "")
+		(start 212.994 192.2044)
+		(end 214.194 192.2044)
+	)
+	(line
+		(name "")
+		(start 341.994 177.2044)
+		(end 343.194 177.2044)
+	)
+	(line
+		(name "")
+		(start 381.994 81.6044)
+		(end 385.894 85.3044)
+	)
+	(line
+		(name "")
+		(start 381.994 81.8044)
+		(end 378.494 85.3044)
+	)
+	(line
+		(name "")
+		(start 382 105.4004)
+		(end 381.994 81.8044)
+	)
+	(line
+		(name "")
+		(start 382.194 105.4044)
+		(end 385.594 101.8044)
+	)
+	(line
+		(name "")
+		(start 382.194 105.5044)
+		(end 378.394 101.9044)
+	)
+)

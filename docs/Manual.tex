@@ -17,10 +17,14 @@
 
 \setmainlanguage{english}
 \setotherlanguage{hindi}
-\IfFontExistsTF{Noto Serif Devanagari}{%
-  \newfontfamily\hindifont[Script=Devanagari]{Noto Serif Devanagari}%
+\IfFontExistsTF{FreeSerif}{%
+  \newfontfamily\hindifont[Script=Devanagari]{FreeSerif}%
+  \newfontfamily\devanagarifonttt[Script=Devanagari]{FreeSerif}%
+  \newfontfamily\devanagarifontsf[Script=Devanagari]{FreeSerif}%
 }{%
   \newfontfamily\hindifont[Script=Devanagari]{Kohinoor Devanagari}%
+  \newfontfamily\devanagarifonttt[Script=Devanagari]{Kohinoor Devanagari}%
+  \newfontfamily\devanagarifontsf[Script=Devanagari]{Kohinoor Devanagari}%
 }
 
 % =======================================================

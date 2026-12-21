@@ -12,24 +12,20 @@
 \usepackage{polyglossia}
 \usepackage{titlesec}
 \usepackage{xcolor}
-\usepackage{fontawesome5}
-\usepackage{fontspec}
-\usepackage{polyglossia}
+\usepackage{amsmath}
 \usepackage{siunitx}
-\setmainlanguage{hindi}
-\setotherlanguage{english}
-
-% You must use a font available on Overleaf that supports Devanagari
-% 'Lohit Devanagari' or 'FreeSerif' are usually available
-\newfontfamily\hindifont[Script=Devanagari]{Lohit Devanagari}
-% =======================================================
-% LANGUAGE & FONT SETUP
-% =======================================================
 
 \setmainlanguage{english}
-\setotherlanguages{hindi}
-
-\newfontfamily\hindifont[Script=Devanagari]{Noto Serif Devanagari}
+\setotherlanguage{hindi}
+\IfFontExistsTF{FreeSerif}{%
+  \newfontfamily\hindifont[Script=Devanagari]{FreeSerif}%
+  \newfontfamily\devanagarifonttt[Script=Devanagari]{FreeSerif}%
+  \newfontfamily\devanagarifontsf[Script=Devanagari]{FreeSerif}%
+}{%
+  \newfontfamily\hindifont[Script=Devanagari]{Kohinoor Devanagari}%
+  \newfontfamily\devanagarifonttt[Script=Devanagari]{Kohinoor Devanagari}%
+  \newfontfamily\devanagarifontsf[Script=Devanagari]{Kohinoor Devanagari}%
+}
 
 % =======================================================
 % FORMATTING & STYLING
@@ -697,8 +693,6 @@ OLED not working & Restart device after 5 seconds. \\
 \newpage
 
 
-% 'Noto Sans Devanagari' बोल्ड को बहुत अच्छे से सपोर्ट करता है
-\newfontfamily\hindifont[Script=Devanagari,AutoFakeBold=2]{Noto Sans Devanagari} 
 % ------------------------------------------
 
 \noindent % पैराग्राफ इंडेंट हटाने के लिए

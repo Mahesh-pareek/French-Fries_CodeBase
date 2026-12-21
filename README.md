@@ -4,7 +4,7 @@
 
 French Fries is a bench function generator built by the Friday project group at IIT Delhi. The Shrike-Lite FPGA generates the waveform, its RP2040 runs the front panel, and an ESP32 provides a browser controller over Wi-Fi. The controls let you adjust frequency, waveform, amplitude, DC offset, and square-wave duty cycle.
 
-[Design report source](docs/Report.tex) · [Bilingual user manual source](docs/Manual.tex) · [Build guide](#build-from-start-to-finish)
+[Design report source](docs/Report.tex) · [Bilingual user manual (PDF)](docs/Manual.pdf) · [Build guide](#build-from-start-to-finish)
 
 ## Build from start to finish
 
@@ -29,7 +29,7 @@ Install MicroPython and use the [Shrike-Lite bring-up guide](firmware/bringup/SE
 
 ### 5. Check the signal and try both controls
 
-Follow the safety and quick-start sections of the [operating manual](docs/Manual.tex). With an oscilloscope connected as described there, select a waveform on the front panel and compare its frequency and amplitude with the scope readings. Then join the device's Wi-Fi network, open `http://192.168.4.1`, and enter the PIN shown on the OLED. Change a setting in the browser and verify that both the device display and measured output respond.
+Follow the safety and quick-start sections of the [operating manual (PDF)](docs/Manual.pdf). With an oscilloscope connected as described there, select a waveform on the front panel and compare its frequency and amplitude with the scope readings. Then join the device's Wi-Fi network, open `http://192.168.4.1`, and enter the PIN shown on the OLED. Change a setting in the browser and verify that both the device display and measured output respond.
 
 ## Browser interface
 

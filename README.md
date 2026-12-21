@@ -46,6 +46,15 @@ The ESP32 serves a desktop and mobile control interface with live telemetry. The
   </tr>
 </table>
 
+## Contributors
+
+French Fries was built by an 89-member tribe at IIT Delhi.
+
+- [Mahesh Pareek](https://github.com/Mahesh-pareek), tribe coordinator
+- [Abdul Haleem Ahmed](https://github.com/dumEinstein), software coordinator
+
+Thanks to everyone in the tribe who contributed to the project.
+
 ## Project files
 
 | Directory | Contents |

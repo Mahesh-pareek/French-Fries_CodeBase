@@ -1,0 +1,29 @@
+name: Compile the bilingual manual
+on:
+  push:
+    branches: [docs/compile-user-manual]
+permissions:
+  contents: write
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install XeLaTeX
+        run: |
+          sudo apt-get update
+          sudo apt-get install --no-install-recommends -y texlive-xetex texlive-latex-extra texlive-lang-other fonts-noto-core
+      - name: Compile the manual
+        working-directory: docs
+        run: |
+          xelatex -halt-on-error -interaction=nonstopmode Manual.tex
+          xelatex -halt-on-error -interaction=nonstopmode Manual.tex
+          test -s Manual.pdf
+      - name: Save PDF on the compilation branch
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add docs/Manual.pdf
+          git commit -m "Compile bilingual user manual"
+          git push origin HEAD:refs/heads/docs/compile-user-manual

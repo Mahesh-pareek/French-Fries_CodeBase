@@ -1,0 +1,546 @@
+\documentclass[9pt]{extarticle}
+
+% Forcing A6 Landscape and tight margins directly in Geometry for Overleaf
+\usepackage[a6paper, landscape, margin=6mm]{geometry}
+\usepackage{graphicx}
+\graphicspath{{./}{../assets/}}
+\usepackage{tabularx}
+\usepackage{booktabs}
+\usepackage{enumitem}
+\usepackage{multicol}
+\usepackage{fontspec}
+\usepackage{polyglossia}
+\usepackage{titlesec}
+\usepackage{xcolor}
+\usepackage{fontawesome5}
+
+% =======================================================
+% LANGUAGE & FONT SETUP
+% =======================================================
+\setmainlanguage{english}
+\setotherlanguages{hindi}
+
+\newfontfamily\hindifont[Script=Devanagari]{Noto Serif Devanagari}
+
+% =======================================================
+% FORMATTING & STYLING
+% =======================================================
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{3pt}
+\setlist{nosep, leftmargin=*}
+
+\titleformat{\section}{\normalsize\bfseries\uppercase}{}{0em}{}[\vspace{-0.5em}\rule{\linewidth}{0.8pt}]
+\titlespacing*{\section}{0pt}{6pt}{4pt}
+
+\newcommand{\imgbox}[3]{%
+    \fbox{\parbox[c][#2][c]{#1}{\centering\linespread{1}\selectfont\scriptsize\textcolor{darkgray}{[#3]}}}%
+}
+
+\begin{document}
+
+% %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%                       ENGLISH SECTION START
+% %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+% --- PAGE 1: COVER ---
+\thispagestyle{empty}
+\begin{minipage}[c]{0.5\linewidth}
+    \vspace{2mm}
+    {\Large \textbf{FUNCTION GENERATOR}}\\[2mm] %
+    {\normalsize \textbf{USER MANUAL}}\\[4mm] %
+
+    \textbf{French Fries Tribe}\\ %
+    ELP1000 Laboratory | IIT Delhi\\[3mm] %
+
+    \scriptsize \textbf{A versatile signal source for lab and educational use.}\\ %
+    {\hindifont प्रयोगशाला और शैक्षिक उपयोग के लिए बहुउद्देशीय सिग्नल स्रोत।} %
+
+    \vspace{4mm}
+    \textbf{Version: 1}  \quad \textbf{Date: 13-03-2026} \\ %
+\end{minipage}
+\hfill
+\begin{minipage}[c]{0.45\linewidth}
+    \centering
+    \includegraphics[width=\linewidth, height=70mm]{function_generator.jpeg}
+\end{minipage}
+
+\newpage
+
+% --- PAGE 2: CONTENTS, SAFETY & UNBOXING ---
+\begin{minipage}[t]{0.45\linewidth}
+    \section*{Table of Contents}
+    \scriptsize
+    \renewcommand{\arraystretch}{1.2}
+    \begin{tabularx}{\linewidth}{@{}c X@{}}
+        \textbf{1} & Quick Safety Notes \\
+        \textbf{2} & What's in the Box \\
+        \textbf{3} & Specs \& Overview \\
+        \textbf{4} & Quick Start \\
+        \textbf{5} & Front Panel \\
+        \textbf{6} & Basic Operation \\
+        \textbf{7} & Connecting to Equipment \\
+        \textbf{8} & Wi-Fi Web Interface \\
+        \textbf{9} & Maintenance \& Troubleshooting \\
+    \end{tabularx}
+\end{minipage}
+\hfill
+\begin{minipage}[t]{0.51\linewidth}
+    \section*{1. Quick Safety Notes} %
+    \scriptsize
+    \begin{itemize}[leftmargin=*, nosep]
+        \item Connect to properly grounded +15\,V and -15\,V DC supply only. %
+        \item Do not exceed the rated input voltage of 15\,V DC. %
+        \item Turn off before connecting/disconnecting the BNC cable. %
+        \item Do not apply external voltage to the BNC output. %
+        \item Avoid heat, moisture, and strong magnetic fields. %
+        \item Disconnect power before opening the enclosure. %
+        \item Do not expose to water or operate in damp conditions. %
+    \end{itemize}
+    \vspace{1mm}
+    \textbf{CAUTION.} If no output is present, switch off and check connections before opening enclosure. %
+
+    \vspace{3mm}
+    \section*{2. What's in the Box} %
+    \begin{tabularx}{\linewidth}{@{}l c X@{}}
+        \toprule
+        \textbf{Item} & \textbf{Qty} & \textbf{Purpose} \\ %
+        \midrule
+        Function Gen  & 1      & Main Unit \\ %
+        Manual & 1 & Usage guidance \& Repair \\
+        \bottomrule
+    \end{tabularx}
+\end{minipage}
+
+\newpage
+
+% --- PAGE 3: SPECS & OVERVIEW ---
+\begin{minipage}[t]{0.48\linewidth}
+    \section*{3. Specs \& Overview} %
+    \begin{center}
+        \includegraphics[width=\linewidth, height=50mm, keepaspectratio]{fig12.jpg}
+    \end{center}
+    \vspace{1mm}
+    \scriptsize\textbf{For ELL1000 lab experiments.}
+    1\,Hz--200\,kHz; five waveform types; 15\,V DC input.
+    \vspace{1mm}
+    \scriptsize
+    \begin{tabularx}{\linewidth}{@{}l X@{}}
+        \toprule
+        \textbf{Supply / Imp.}   & 15\,V DC / 50\,$\Omega$ \\ %
+        \textbf{Amplitude}       & 0.5\,V to 10\,V (peak-to-peak) \\ %
+        \textbf{Freq Range}      & 1\,Hz -- 200\,kHz \\ %
+        \textbf{Freq Resolution} & 0.016\,Hz \\ %
+        \textbf{Waveforms}       & Sine, Square, Triangle, Ramp, Impulse \\ %
+        \textbf{Duty Cycle (Sq)} & Fixed 50\% \\ %
+        \textbf{Display}         & 1.30'' OLED \\ %
+        \textbf{Dimensions}      & $20 \times 15 \times 26$ cm \\ %
+        \bottomrule
+    \end{tabularx}
+\end{minipage}
+\hfill
+\begin{minipage}[t]{0.48\linewidth}
+\section*{4. Quick Start}
+
+\begin{multicols}{2}
+
+\textbf{1. Power On}
+
+Connect the 15\,V DC supply and press the power button to turn on the device.
+
+\vspace{6mm}
+
+\textbf{3. Set Frequency}
+
+Turn the rotary encoder or use the numeric keypad to set the desired frequency.
+
+\columnbreak
+
+\textbf{2. Select Waveform}
+
+Press the waveform button to cycle through the available waveform shapes.
+
+\vspace{2mm}
+
+\textbf{4. Connect Output}
+
+Attach a BNC cable to the output port and connect it to your external equipment.
+
+\end{multicols}
+
+\vspace{1mm}
+
+\scriptsize\textbf{NOTE.} Ensure the 15\,V DC supply is stable before powering on.
+
+\end{minipage}
+
+\newpage
+
+% --- PAGE 4: FRONT PANEL & OPERATIONS ---
+\begin{minipage}[t]{0.48\linewidth}
+    \section*{5. Front Panel}
+    \begin{center}
+        \includegraphics[width=\linewidth, height=40mm]{front_panel.jpeg}
+    \end{center}
+    \vspace{1mm}
+    \scriptsize
+    \begin{tabularx}{\linewidth}{@{}l l X@{}}
+        \toprule
+        \textbf{Ref} & \textbf{Control} & \textbf{Function} \\
+        \midrule
+        \faPowerOff & Power Button & Powers the device on/off. \\
+        KEYPAD & 4$\times$4 Keypad & Types a value directly. \\
+        FREQ. & Frequency Ctrl & Adjusts the active parameter. \\
+        AMP & Amplitude Ctrl & Sets peak-to-peak output voltage. \\
+        INPUT & BNC Connector & Signal connection (50 $\Omega$). \\
+        WIFI & WiFi Button & Toggles wireless connection. \\
+        DISPLAY & OLED Screen & Shows active settings and status. \\
+        \bottomrule
+    \end{tabularx}
+\end{minipage}
+\hfill
+\begin{minipage}[t]{0.48\linewidth}
+    \section*{6. Basic Operation} %
+    \textbf{Supported waveforms:} Sine, Square, Triangle, Ramp, Impulse.\\[2mm] %
+    \begin{enumerate}[leftmargin=*, nosep]
+        \item Connect a stable +15\,V, -15\,V DC  and ground supply to the power input. %
+        \item Power on the function generator. %
+        \item Select the desired waveform using the waveform buttons (Given in keypad). %
+        \item Set frequency using the 4x4 keypad. %
+        \item Set amplitude using the rotary encoder. %
+        \item Connect the BNC output to your oscilloscope or circuit. %
+    \end{enumerate}
+    \vspace{1mm}
+    \scriptsize\textbf{CAUTION.} Turn off power before connecting BNC cables. %
+\end{minipage}
+
+\newpage
+
+% --- PAGE 5: CONNECTION GUIDE & WI-FI INTERFACE ---
+\begin{minipage}[t]{0.48\linewidth}
+    \section*{7. Connecting to Equipment}
+    \scriptsize
+    \textbf{To an oscilloscope:}
+    \begin{enumerate}[leftmargin=*, nosep]
+        \item Set the oscilloscope input to 1\,M$\Omega$ (high impedance).
+        \item Connect BNC cable from the generator output to CH1 of the oscilloscope.
+        \item Set the amplitude on the generator to the required value.
+        \item The oscilloscope will display the waveform at full set amplitude.
+    \end{enumerate}
+
+    \vspace{2mm}
+    \textbf{To a 50\,$\Omega$ matched load (e.g.\ spectrum analyser):}
+    \begin{enumerate}[leftmargin=*, nosep]
+        \item Connect BNC cable directly to the 50\,$\Omega$ input.
+        \item Note that the displayed amplitude on the OLED is the open-circuit value.
+        \item Actual voltage at the 50\,$\Omega$ load will be half the displayed value.
+        \item Double the set amplitude on the generator to compensate if needed.
+    \end{enumerate}
+
+    \vspace{2mm}
+    \textbf{Wi-Fi remote control (ESP01 mode only):}
+    \begin{enumerate}[leftmargin=*, nosep]
+        \item Connect your device to the generator's Wi-Fi access point.
+        \item Open a browser; navigate to the IP address shown on the OLED.
+        \item Set all parameters from the HTML5 dashboard remotely.
+    \end{enumerate}
+\end{minipage}
+\hfill
+\begin{minipage}[t]{0.48\linewidth}
+    \section*{8. Wi-Fi Web Interface} %
+    \scriptsize
+    When the ESP01 module is fitted, the device creates its own Wi-Fi
+    access point and hosts an HTML5 control dashboard. No app, driver,
+    or internet connection is needed.
+
+    \vspace{2mm}
+    \textbf{Access steps:}
+    \begin{enumerate}[leftmargin=*, nosep]
+        \item Fit the ESP01 module and power on the device.
+        \item On your PC or phone, connect to the Wi-Fi network shown on the OLED.
+        \item Open any browser and go to the IP address shown on the OLED.
+        \item The dashboard loads. Set waveform, frequency, and amplitude from the browser.
+    \end{enumerate}
+
+    \vspace{2mm}
+    \begin{tabularx}{\linewidth}{@{}l X@{}}
+        \toprule
+        \textbf{Item}        & \textbf{Detail} \\ %
+        \midrule
+        Web stack            & HTML5, CSS3, JavaScript ES6 \\ %
+        Network mode         & ESP01 Wi-Fi access point \\ %
+        Controllable params  & Waveform, Frequency, Amplitude \\ %
+        \bottomrule
+    \end{tabularx}
+
+    \vspace{2mm}
+    \scriptsize\textbf{NOTE.} Wi-Fi is available only in ESP01 mode. In
+    Shrike-lite mode, use the front-panel keypad and rotary encoder. %
+\end{minipage}
+
+\newpage
+
+% --- PAGE 6: TROUBLESHOOTING ---
+\begin{minipage}[t]{0.48\linewidth}
+    \section*{9. Maintenance \& Troubleshooting} %
+    \textbf{Care:} Keep in a dry, dust-free environment. Clean with a soft, dry cloth only.
+    Do not use abrasive agents or liquids on any surface. %
+
+    \vspace{2mm}
+    \scriptsize
+    \begin{tabularx}{\linewidth}{@{}l X@{}}
+        \toprule
+        \textbf{Symptom} & \textbf{Solution} \\ 
+        \midrule
+        No power             & Check 15\,V DC supply. Note: Features auto-resetting fuse. If tripped, disconnect and wait 1 min. \\ 
+        No output signal     & Verify waveform selection and BNC connection. \\ 
+        Distorted waveform   & Check load impedance; use a 50\,$\Omega$ BNC cable. \\ 
+        Hard to set exact freq. & Use the 4$\times$4 Keypad to type the value directly instead of the encoder. \\
+        OLED not responding  & Switch off, wait 5 seconds, power on again. \\ 
+        Wi-Fi not visible    & Press the WIFI button on the front panel. Confirm ESP01 is fitted. \\ 
+        No web dashboard     & Check browser URL matches OLED IP address exactly. \\ 
+        \bottomrule
+    \end{tabularx}
+    \normalsize
+\end{minipage}
+
+\newpage
+
+% %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%                       HINDI SECTION START
+% %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+\begin{hindi}
+
+% --- PAGE 7 (HINDI): CONTENTS, SAFETY & UNBOXING ---
+\begin{minipage}[t]{0.45\linewidth}
+    \section*{विषय सूची}
+    \footnotesize % Enlarged for Hindi Readability
+    \renewcommand{\arraystretch}{1.2}
+    \begin{tabularx}{\linewidth}{@{}c X@{}}
+        \textbf{\textenglish{1}} & त्वरित सुरक्षा निर्देश \\
+        \textbf{\textenglish{2}} & बॉक्स में क्या है \\
+        \textbf{\textenglish{3}} & विशिष्टताएँ \\
+        \textbf{\textenglish{4}} & त्वरित प्रारंभ गाइड \\
+        \textbf{\textenglish{5}} & फ्रंट पैनल नियंत्रण \\
+        \textbf{\textenglish{6}} & मूल संचालन \\
+        \textbf{\textenglish{7}} & उपकरणों से कनेक्शन \\
+        \textbf{\textenglish{8}} & \textenglish{Wi-Fi} वेब इंटरफ़ेस \\
+        \textbf{\textenglish{9}} & रखरखाव और समस्या निवारण \\
+    \end{tabularx}
+\end{minipage}
+\hfill
+\begin{minipage}[t]{0.51\linewidth}
+    \section*{\textenglish{1.} त्वरित सुरक्षा निर्देश} %
+    \footnotesize % Enlarged for Hindi Readability
+    \begin{itemize}[label=$\bullet$,leftmargin=*, nosep]
+        \item केवल उचित ग्राउंड किए गए \textenglish{+15\,V} और \textenglish{-15\,V DC} सप्लाई से कनेक्ट करें। %
+        \item निर्धारित इनपुट वोल्टेज \textenglish{15\,V DC} से अधिक न करें। %
+        \item \textenglish{BNC} आउटपुट कनेक्ट/डिस्कनेक्ट करने से पहले बंद करें। %
+        \item \textenglish{BNC} आउटपुट पर बाहरी वोल्टेज न लगाएँ। %
+        \item गर्मी, नमी और तीव्र चुंबकीय क्षेत्रों से बचें। %
+        \item एनक्लोजर खोलने से पहले पावर डिस्कनेक्ट करें। %
+        \item पानी के संपर्क में न लाएँ और नम में संचालित न करें। %
+    \end{itemize}
+    \vspace{1mm}
+    \textbf{\textenglish{CAUTION.}} आउटपुट न आने पर, एनक्लोजर खोलने से पहले डिवाइस बंद करें और केबल जाँचें। %
+
+    \vspace{3mm}
+    \section*{\textenglish{2.} बॉक्स में क्या है} %
+    \footnotesize % Enlarged for Hindi Readability
+    \renewcommand{\arraystretch}{1.1}
+    \begin{tabularx}{\linewidth}{@{}l c X@{}}
+        \toprule
+        \textbf{आइटम} & \textbf{मात्रा} & \textbf{उद्देश्य} \\ %
+        \midrule
+        फंक्शन जनरेटर                        & \textenglish{1}   & मुख्य इकाई \\ %
+        मैनुअल                             & \textenglish{1}   & उपयोग मार्गदर्शन व मरम्मत \\ %
+        \bottomrule
+    \end{tabularx}
+\end{minipage}
+
+\newpage
+
+% --- PAGE 8 (HINDI): SPECS & QUICK START ---
+\begin{minipage}[t]{0.48\linewidth}
+    \section*{\textenglish{3.} विशिष्टताएँ} %
+    \begin{center}
+        \includegraphics[width=\linewidth, height=50mm, keepaspectratio]{fig12.jpg}
+    \end{center}
+    \vspace{1mm}
+    \footnotesize\textbf{\textenglish{ELL1000} प्रयोगशाला प्रयोगों के लिए।} % Enlarged
+    \textenglish{1\,Hz--200\,kHz}; पाँच वेवफॉर्म प्रकार; \textenglish{15\,V DC} इनपुट।
+    \vspace{1mm}
+    \footnotesize % Enlarged for Hindi Readability
+    \renewcommand{\arraystretch}{1.1}
+    \begin{tabularx}{\linewidth}{@{}l X@{}}
+        \toprule
+        \textbf{सप्लाई / इम्पीडेंस}  & \textenglish{15\,V DC / 50\,$\Omega$} \\ %
+        \textbf{एम्प्लिट्यूड}         & \textenglish{0.5\,V} से \textenglish{10\,V (peak-to-peak)} \\ %
+        \textbf{फ्रीक्वेंसी रेंज}     & \textenglish{1\,Hz -- 200\,kHz} \\ %
+        \textbf{फ्रीक्वेंसी रेज़ोल्यूशन}& \textenglish{0.016\,Hz} \\ %
+        \textbf{वेवफॉर्म}             & \textenglish{Sine, Square, Triangle, Ramp, Impulse} \\ %
+        \textbf{ड्यूटी साइकिल (स्क्वायर)}& \textenglish{Fixed 50\%} \\ %
+        \textbf{डिस्प्ले}             & \textenglish{1.30'' OLED} \\ %
+        \textbf{आयाम }    & \textenglish{$20 \times 15 \times 26$ cm} \\ %
+        \bottomrule
+    \end{tabularx}
+\end{minipage}
+\hfill
+\begin{minipage}[t]{0.48\linewidth}
+    \section*{\textenglish{4.} त्वरित प्रारंभ गाइड} %
+    \begin{multicols}{2}
+        \textbf{\textenglish{1.} पावर ऑन}\\[1mm] %
+        \textenglish{15\,V DC} सप्लाई कनेक्ट करें और डिवाइस चालू करने के लिए पावर बटन दबाएँ।\\[1mm]
+
+        \vspace{6mm}
+        \textbf{\textenglish{3.} फ्रीक्वेंसी सेट करें}\\[1mm] %
+        वांछित फ्रीक्वेंसी सेट करने के लिए रोटरी एनकोडर घुमाएँ या न्यूमेरिक कीपैड का उपयोग करें।\\[1mm]
+
+        \columnbreak
+
+        \textbf{\textenglish{2.} वेवफॉर्म चुनें}\\[1mm] %
+        उपलब्ध वेवफॉर्म आकृतियों के बीच साइकिल करने के लिए वेवफॉर्म बटन दबाएँ।\\[1mm]
+
+        \vspace{2mm}
+        \textbf{\textenglish{4.} आउटपुट कनेक्ट करें}\\[1mm] %
+        आउटपुट पोर्ट पर \textenglish{BNC} केबल लगाएँ और इसे अपने बाहरी उपकरण से कनेक्ट करें।\\[1mm]
+    \end{multicols}
+    \vspace{1mm}
+    \footnotesize\textbf{\textenglish{NOTE.}} पावर ऑन करने से पहले सुनिश्चित करें कि \textenglish{15\,V DC} सप्लाई स्थिर है। % Enlarged
+\end{minipage}
+
+\newpage
+
+% --- PAGE 9 (HINDI): FRONT PANEL & BASIC OPERATION ---
+\begin{minipage}[t]{0.48\linewidth}
+    \section*{\textenglish{5.} फ्रंट पैनल नियंत्रण} %
+    \begin{center}
+        \includegraphics[width=\linewidth, height=40mm]{front_panel.jpeg}
+    \end{center}
+    \vspace{1mm}
+    \footnotesize % Enlarged for Hindi Readability
+    \renewcommand{\arraystretch}{1.1}
+    \begin{tabularx}{\linewidth}{@{}l l X@{}}
+        \toprule
+        \textbf{संदर्भ} & \textbf{नियंत्रण} & \textbf{कार्य} \\ %
+        \midrule
+        \faPowerOff & पावर बटन                        & डिवाइस को चालू/बंद करता है। \\ %
+        \textenglish{KEYPAD} & \textenglish{4$\times$4 Keypad} & सीधे मान टाइप करने के लिए। \\ %
+        \textenglish{FREQ.} & फ्रीक्वेंसी नियंत्रण          & सक्रिय पैरामीटर समायोजित करता है। \\ %
+        \textenglish{AMP} & एम्प्लिट्यूड नियंत्रण          & पीक-टू-पीक आउटपुट वोल्टेज सेट करता है। \\ %
+        \textenglish{INPUT} & \textenglish{BNC} कनेक्टर       & सिग्नल कनेक्शन (\textenglish{50\,$\Omega$})। \\ %
+        \textenglish{WIFI} & \textenglish{WiFi} बटन          & वायरलेस कनेक्शन टॉगल करता है। \\ %
+        \textenglish{DISPLAY} & \textenglish{OLED} स्क्रीन        & सक्रिय सेटिंग्स और स्थिति दिखाता है। \\ %
+        \bottomrule
+    \end{tabularx}
+\end{minipage}
+\hfill
+\begin{minipage}[t]{0.48\linewidth}
+    \section*{\textenglish{6.} मूल संचालन} %
+    \textbf{समर्थित वेवफॉर्म:} \textenglish{Sine, Square, Triangle, Ramp, Impulse.}\\[2mm] %
+    \begin{enumerate}[leftmargin=*, nosep]
+        \item पावर इनपुट से एक स्थिर \textenglish{+15\,V, -15\,V DC} और ग्राउंड सप्लाई कनेक्ट करें। %
+        \item फंक्शन जनरेटर चालू करें। %
+        \item कीपैड में दिए गए वेवफॉर्म बटनों का उपयोग करके वांछित वेवफॉर्म चुनें। %
+        \item \textenglish{4$\times$4} कीपैड का उपयोग करके फ्रीक्वेंसी सेट करें। %
+        \item रोटरी एनकोडर का उपयोग करके एम्प्लिट्यूड सेट करें। %
+        \item \textenglish{BNC} आउटपुट को अपने ऑस्सिलोस्कोप या सर्किट से कनेक्ट करें। %
+    \end{enumerate}
+    \vspace{1mm}
+    \footnotesize\textbf{\textenglish{CAUTION.}} \textenglish{BNC} केबल कनेक्ट करने से पहले पावर बंद करें। % Enlarged
+\end{minipage}
+
+\newpage
+
+% --- PAGE 10 (HINDI): CONNECTION GUIDE & WI-FI INTERFACE ---
+\begin{minipage}[t]{0.48\linewidth}
+    \section*{\textenglish{7.} उपकरणों से कनेक्शन}
+    \footnotesize % Enlarged for Hindi Readability
+    \textbf{ऑस्सिलोस्कोप से:}
+    \begin{enumerate}[leftmargin=*, nosep]
+        \item ऑस्सिलोस्कोप इनपुट को \textenglish{1\,M$\Omega$} (हाई इम्पीडेंस) पर सेट करें।
+        \item जनरेटर आउटपुट से ऑस्सिलोस्कोप के \textenglish{CH1} तक \textenglish{BNC} केबल कनेक्ट करें।
+        \item जनरेटर पर आवश्यक मान के अनुसार एम्प्लिट्यूड सेट करें।
+        \item ऑस्सिलोस्कोप सेट किए गए पूर्ण एम्प्लिट्यूड पर वेवफॉर्म दिखाएगा।
+    \end{enumerate}
+
+    \vspace{2mm}
+    \textbf{\textenglish{50\,$\Omega$} मैच्ड लोड से (जैसे स्पेक्ट्रम एनालाइज़र):}
+    \begin{enumerate}[leftmargin=*, nosep]
+        \item \textenglish{BNC} केबल को सीधे \textenglish{50\,$\Omega$} इनपुट से कनेक्ट करें।
+        \item ध्यान दें कि \textenglish{OLED} पर दिखाया गया एम्प्लिट्यूड ओपन-सर्किट मान है।
+        \item \textenglish{50\,$\Omega$} लोड पर वास्तविक वोल्टेज दिखाए गए मान का आधा होगा।
+        \item यदि आवश्यक हो तो क्षतिपूर्ति के लिए जनरेटर पर सेट एम्प्लिट्यूड को दोगुना करें।
+    \end{enumerate}
+
+    \vspace{2mm}
+    \textbf{\textenglish{Wi-Fi} रिमोट कंट्रोल (\textenglish{ESP01} मोड में):}
+    \begin{enumerate}[leftmargin=*, nosep]
+        \item अपने डिवाइस को जनरेटर के \textenglish{Wi-Fi} एक्सेस पॉइंट से कनेक्ट करें।
+        \item ब्राउज़र खोलें; \textenglish{OLED} पर दिखाए गए \textenglish{IP} पते पर जाएँ।
+        \item \textenglish{HTML5} डैशबोर्ड से सभी पैरामीटर रिमोट से सेट करें।
+    \end{enumerate}
+\end{minipage}
+\hfill
+\begin{minipage}[t]{0.48\linewidth}
+    \section*{\textenglish{8. Wi-Fi} वेब इंटरफ़ेस} %
+    \footnotesize % Enlarged for Hindi Readability
+    जब \textenglish{ESP01} मॉड्यूल लगा हो, तो डिवाइस अपना \textenglish{Wi-Fi}
+    एक्सेस पॉइंट बनाता है और एक \textenglish{HTML5} कंट्रोल डैशबोर्ड होस्ट करता है।
+    इसके लिए किसी ऐप, ड्राइवर या इंटरनेट कनेक्शन की आवश्यकता नहीं है।
+
+    \vspace{2mm}
+    \textbf{एक्सेस के चरण:}
+    \begin{enumerate}[leftmargin=*, nosep]
+        \item \textenglish{ESP01} मॉड्यूल लगाएँ और डिवाइस चालू करें।
+        \item अपने \textenglish{PC} या फोन पर \textenglish{OLED} पर दिखाए गए \textenglish{Wi-Fi} नेटवर्क से कनेक्ट करें।
+        \item कोई भी ब्राउज़र खोलें और \textenglish{OLED} पर दिखाए गए \textenglish{IP} पते पर जाएँ।
+        \item डैशबोर्ड लोड हो जाएगा। ब्राउज़र से वेवफॉर्म, फ्रीक्वेंसी, और एम्प्लिट्यूड सेट करें।
+    \end{enumerate}
+
+    \vspace{2mm}
+    \renewcommand{\arraystretch}{1.1}
+    \begin{tabularx}{\linewidth}{@{}l X@{}}
+        \toprule
+        \textbf{आइटम}      & \textbf{विवरण} \\ %
+        \midrule
+        वेब स्टैक           & \textenglish{HTML5, CSS3, JavaScript ES6} \\ %
+        नेटवर्क मोड         & \textenglish{ESP01 Wi-Fi access point} \\ %
+        नियंत्रणीय पैरामीटर & वेवफॉर्म, फ्रीक्वेंसी, एम्प्लिट्यूड \\ %
+        \bottomrule
+    \end{tabularx}
+
+    \vspace{2mm}
+    \textbf{\textenglish{NOTE.}} \textenglish{Wi-Fi} केवल \textenglish{ESP01}
+    मोड में उपलब्ध है। \textenglish{Shrike-lite} मोड में, फ्रंट-पैनल कीपैड और रोटरी एनकोडर का उपयोग करें। %
+\end{minipage}
+
+\newpage
+
+% --- PAGE 11 (HINDI): TROUBLESHOOTING ---
+\begin{minipage}[t]{0.48\linewidth}
+    \section*{\textenglish{9.} रखरखाव और समस्या निवारण} %
+    \textbf{रखरखाव:} इकाई को सूखे, धूल-मुक्त वातावरण में रखें।
+    केवल नरम, सूखे कपड़े से साफ करें। किसी भी सतह पर अपघर्षक एजेंटों या तरल पदार्थों का उपयोग न करें। %
+
+    \vspace{2mm}
+    \footnotesize % Enlarged for Hindi Readability
+    \renewcommand{\arraystretch}{1.1}
+    \begin{tabularx}{\linewidth}{@{}l X@{}}
+        \toprule
+        \textbf{समस्या} & \textbf{समाधान} \\ 
+        \midrule
+        पावर नहीं आ रही                                      & \textenglish{15\,V DC} सप्लाई जाँचें। नोट: इसमें ऑटो-रीसेटिंग फ्यूज है। ट्रिप होने पर केबल निकालें और \textenglish{1} मिनट प्रतीक्षा करें। \\ 
+        आउटपुट सिग्नल नहीं                                   & वेवफॉर्म चयन और \textenglish{BNC} कनेक्शन सत्यापित करें। \\ 
+        वेवफॉर्म विकृत                                       & लोड इम्पीडेंस जाँचें; \textenglish{50\,$\Omega$} \textenglish{BNC} केबल का उपयोग करें। \\ 
+        सटीक फ्रीक्वेंसी सेट करना मुश्किल है                  & एनकोडर के बजाय सीधे मान टाइप करने के लिए \textenglish{4$\times$4} कीपैड का उपयोग करें। \\
+        \textenglish{OLED} प्रतिक्रिया नहीं दे रहा           & स्विच बंद करें, \textenglish{5} सेकंड रुकें, फिर दोबारा चालू करें। \\ 
+        \textenglish{Wi-Fi} नहीं दिख रहा                     & फ्रंट पैनल पर \textenglish{WIFI} बटन दबाएँ। पुष्टि करें कि \textenglish{ESP01} लगा है। \\ 
+        वेब डैशबोर्ड नहीं खुल रहा                            & जाँचें कि ब्राउज़र \textenglish{URL} बिल्कुल \textenglish{OLED IP} पते से मेल खाता है। \\ 
+        \bottomrule
+    \end{tabularx}
+    \normalsize
+\end{minipage}
+
+\end{hindi}
+\end{document}
